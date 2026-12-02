@@ -40,21 +40,25 @@ def create_blog(request):
 
 # Edit existing doctor
 def edit_blog(request, blog_id):
-    doctor = Blog.objects.get(id = blog_id)
-    form = BlogEditForm(instance=blog)
+    blog = Blog.objects.get(id=blog_id)
+
     if request.method == "POST":
         form = BlogEditForm(
             data=request.POST,
-            files=request.FILES,
             instance=blog,
         )
+
         if form.is_valid():
             form.save()
             return redirect('home')
+    else:
+        form = BlogEditForm(instance=blog)
+
     context = {
         'blog': blog,
         'form': form,
     }
+
     return render(request, 'home/blogedit.html', context)
 
 def delete_blog(request, blog_id):
